@@ -1,0 +1,62 @@
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  --bg-color: #F7F8FA;
+  --card-bg: #FFFFFF;
+  --text-color: #333333;
+  --text-secondary: #828282;
+  --border-color: #E0E0E0;
+
+  --color-original: #333333;
+  --color-var-a: #5B8FF9;
+  --color-var-b: #F2994A;
+  --color-var-c: #EB5757;
+
+  --hover-bg: #F2F2F2;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  color-scheme: light;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+}
+
+body.dark-theme {
+  --bg-color: #0D1117;
+  --card-bg: #161B22;
+  --text-color: #E6EDF3;
+  --text-secondary: #8B949E;
+  --border-color: #30363D;
+  --hover-bg: #21262D;
+
+  --color-original: #E6EDF3;
+  --color-var-a: #58A6FF;
+  --color-var-b: #F2994A;
+  --color-var-c: #F85149;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app {
+  min-height: 100vh;
+}
