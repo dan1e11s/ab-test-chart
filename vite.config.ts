@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  base: '/ab-test-chart/', // замени на имя твоего репозитория
   plugins: [react()],
   build: {
     rollupOptions: {

@@ -1,73 +1,101 @@
-# React + TypeScript + Vite
+# A/B Test Chart
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interactive Line Chart for visualizing A/B test statistics
 
-Currently, two official plugins are available:
+## Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+[Live Demo on GitHub Pages](#) _(add link after deployment)_
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 18** + **TypeScript**
+- **Recharts** - charting library
+- **date-fns** - date formatting
+- **html2canvas** - chart export
+- **CSS Modules** - component styling
+- **Vite** - build tool
+- **FSD (Feature-Sliced Design)** - architecture
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Core Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- [x] Conversion rate line chart for all variations (displayed as percentages)
+- [x] Vertical line and tooltip popup on hover with daily data
+- [x] At least one variation always selected
+- [x] Automatic X/Y axes adaptation when toggling variations
+- [x] Responsive layout (671px - 1300px)
+- [x] Variations selector (dropdown with checkboxes)
+- [x] Day / Week granularity selector
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Bonus Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- [x] Zoom / Reset zoom controls
+- [x] Line style selector (Line, Smooth, Step)
+- [x] Light / Dark theme toggle
+- [x] Export chart to PNG
+
+## Project Structure (FSD)
+
+```
+src/
+├── app/                    # App entry, global styles
+├── widgets/
+│   └── chart/              # Main chart widget
+│       └── ui/
+│           ├── ChartWidget/
+│           ├── LineChart/
+│           └── ChartTooltip/
+├── features/
+│   └── theme-toggle/       # Theme switching feature
+├── entities/
+│   ├── variation/          # Variation entity & model
+│   └── chart-data/         # Chart data entity & model
+├── shared/
+│   ├── types/              # TypeScript types
+│   ├── lib/                # Utilities (colors, dateFormat)
+│   └── ui/                 # UI components (Dropdown, IconButton)
+├── data.json               # Source data
+└── main.tsx                # Entry point
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Local Setup
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# clone repository
+git clone <repo-url>
+cd ab-test-chart
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# install dependencies
+npm install
+
+# run development server
+npm run dev
+
+# build for production
+npm run build
+
+# preview production build
+npm run preview
 ```
+
+## Deploy to GitHub Pages
+
+```bash
+# build the project
+npm run build
+
+# the dist/ folder contains the production build
+# deploy it to GitHub Pages
+```
+
+## Visualization Library
+
+**Recharts** was chosen for the following reasons:
+
+- Built specifically for React with declarative API
+- Good TypeScript support
+- Built-in responsive container
+- Easy customization of tooltips and axes
+- Support for various line types (monotone, linear, step)
+- Active maintenance and documentation
