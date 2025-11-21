@@ -4,7 +4,7 @@ Interactive Line Chart for visualizing A/B test statistics
 
 ## Demo
 
-[Live Demo on GitHub Pages](#) _(add link after deployment)_
+[Live Demo on GitHub Pages](https://dan1e11s.github.io/ab-test-chart/)
 
 ## Tech Stack
 
